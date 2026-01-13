@@ -1,0 +1,59 @@
+{% extends 'someapp/base.html' %}
+{% load static %}
+
+{% block title %}Главная - Магазин одежды{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">Наши товары</h1>
+    
+    <div class="products-grid">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                {% else %}
+                    <div class="no-image">Нет фото</div>
+                {% endif %}
+                
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-article">Артикул: {{ product.article }}</p>
+                    
+                    <div class="product-sizes">
+                        {% for size in product.sizes.all %}
+                            <span class="size-badge">{{ size.size_value }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="product-bottom">
+                        <div class="product-price">{{ product.price }} ₽</div>
+                        <a href="{% url 'someapp:product_detail' product.id %}" class="btn-detail">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-products">Товары не найдены</p>
+        {% endfor %}
+    </div>
+
+
+    {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}" class="page-link">← Назад</a>
+            {% endif %}
+            
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="page-link current">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <a href="?page={{ num }}" class="page-link">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="page-link">Вперед →</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

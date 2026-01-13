@@ -1,0 +1,43 @@
+{% extends 'someapp/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Магазин одежды{% endblock %}
+
+{% block content %}
+    <a href="{% url 'someapp:index' %}" class="back-link">← Вернуться к товарам</a>
+    
+    <div class="product-detail">
+        <div class="product-detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image-large">Нет фото</div>
+            {% endif %}
+        </div>
+        
+        <div class="product-detail-info">
+            <h1 class="product-detail-name">{{ product.name }}</h1>
+            <p class="product-detail-article">Артикул: {{ product.article }}</p>
+            
+            <div class="product-detail-price">{{ product.price }} ₽</div>
+            
+            <div class="product-detail-sizes">
+                <h3>Доступные размеры:</h3>
+                <div class="sizes-container">
+                    {% for size in product.sizes.all %}
+                        <div class="size-option">{{ size.size_value }}</div>
+                    {% empty %}
+                        <p>Размеры не указаны</p>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="product-detail-description">
+                <h3>Описание:</h3>
+                <p>{{ product.description|linebreaks }}</p>
+            </div>
+            
+            <button class="btn-buy">Купить</button>
+        </div>
+    </div>
+{% endblock %}

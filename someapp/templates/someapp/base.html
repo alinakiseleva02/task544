@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Магазин одежды{% endblock %}</title>
+    <link rel="stylesheet" href="/static/someapp/css/style.css">
+</head>
+<body>
+ 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="{% url 'someapp:index' %}" class="logo">Одежда Shop</a>
+                <nav class="nav">
+                    <a href="{% url 'someapp:index' %}">Главная</a>
+                    <a href="#contacts">Контакты</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    
+    <footer class="footer" id="contacts">
+        <div class="container">
+            <p>© 2024 Магазин одежды. Все права защищены.</p>
+            <p>Телефон: +7 (999) 123-45-67</p>
+            <p>Email: shop@example.com</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
